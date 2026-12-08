@@ -41,21 +41,19 @@
     <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500">
         <nav class="max-w-7xl mx-auto px-6 lg:px-12">
             <div class="flex items-center justify-between h-20">
-                <!-- Logo Focus a la IZQUIERDA (texto) -->
-                <a href="#inicio" class="serif text-2xl tracking-[0.2em] font-bold group">
-                    <span class="text-[#d4af37] group-hover:text-white transition-colors">VIDEO</span> DRON
+                <!-- Logo Focus a la IZQUIERDA -->
+                <a href="#inicio" class="flex items-center shrink-0">
+                    <img src="logo.png" alt="Focus Video" class="w-[100px] md:w-[120px]">
                 </a>
                 
                 <!-- Menú de navegación centrado (solo en desktop) -->
                 <div class="hidden md:flex items-center gap-10 text-[11px] uppercase tracking-[0.2em] font-medium">
                     <a href="#servicios" class="hover:text-[#d4af37] transition">Servicios</a>
-                    <a href="#portafolio" class="hover:text-[#d4af37] transition">Potafolio</a>
+                    <a href="#portafolio" class="hover:text-[#d4af37] transition">Portafolio</a>
                     <a href="#paquetes" class="hover:text-[#d4af37] transition">Paquetes</a>
                     <a href="#contacto" class="px-5 py-2.5 border border-[#d4af37]/40 text-[#d4af37] rounded-full hover:bg-[#d4af37] hover:text-black transition-all">Cotizar Evento</a>
                 </div>
 
-                <!-- LOGO IMAGEN en esquina SUPERIOR DERECHA (importante) -->
-                <img src="logo.png" alt="Focus Logo" class="absolute top-5 left-6 w-[100px] md:w-[120px] z-50">
 
                 <!-- Botón menú mobile -->
                 <button id="menu-btn" class="md:hidden text-[#d4af37]">
@@ -65,7 +63,7 @@
         </nav>
     </header>
 
-    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-black hidden flex-col items-center justify-center gap-8 text-2xl serif">
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-black hidden flex flex-col items-center justify-center gap-8 text-2xl serif">
         <button id="close-menu" class="absolute top-6 right-6 text-[#d4af37]">
             <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
@@ -118,7 +116,7 @@
                 <p class="text-[10px] uppercase tracking-widest text-zinc-500">Clientes Felices</p>
             </div>
             <div>
-                <p class="text-3xl serif text-[#d4af37]">18 Años</p>
+                <p class="text-3xl serif text-[#d4af37]">20 Años</p>
                 <p class="text-[10px] uppercase tracking-widest text-zinc-500">De Experiencia</p>
             </div>
         </div>
@@ -134,7 +132,7 @@
                 </div>
                 <div class="md:text-right" data-aos="fade-left">
                     <span class="text-[10px] uppercase tracking-[0.4em] text-zinc-500">Nuestra Tecnología</span>
-                    <p class="text-sm text-zinc-300 mt-2">Sony Alpha 4K • Drones DJI • Audio RØDE</p>
+                    <p class="text-sm text-zinc-300 mt-2">Sony 4K • Drones DJI • Cámara 360°</p>
                 </div>
             </div>
 
@@ -187,7 +185,7 @@
                 </div>
                 <div class="group relative overflow-hidden rounded-2xl sm:row-span-2">
                     <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1200&auto=format&fit=crop" alt="Boda Iglesia" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
-                    <div class="absoFlute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                     <span class="absolute bottom-4 left-4 text-sm uppercase tracking-wider bg-black/60 px-3 py-1 rounded-full border border-white/10">Boda en Iglesia</span>
                 </div>
                 <div class="group relative overflow-hidden rounded-2xl">
@@ -211,7 +209,7 @@
             <h2 class="serif text-4xl md:text-5xl mb-10">Mira nuestro trabajo en unos minutos</h2>
             <div class="relative rounded-[24px] overflow-hidden border border-[#d4af37]/20 shadow-[0_0_80px_rgba(212,175,55,0.1)]">
                 <div class="aspect-video bg-black">
-                    <iframe class="w-full h-full" src="dron.mp4" type="video/mp4"title="Focus Video Neza Reel" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <video class="w-full h-full" controls autoplay loop muted playsinline title="Focus Video Neza Reel"><source src="boda.mp4" type="video/mp4"></video>
                 </div>
             </div>
         </div>
@@ -276,6 +274,7 @@
                 <ul class="mt-8 space-y-3 text-[15px] text-zinc-300">
                     <li class="flex gap-3"><span class="text-[#d4af37] group-hover:text-[#f1d582] transition-colors">✓</span> Jornada completa (12h)</li>
                     <li class="flex gap-3"><span class="text-[#d4af37] group-hover:text-[#f1d582] transition-colors">✓</span> 3 videógrafos + dron</li>
+                    <li class="flex gap-3"><span class="text-[#d4af37] group-hover:text-[#f1d582] transition-colors">✓</span> Cámara 360°</li>
                     <li class="flex gap-3"><span class="text-[#d4af37] group-hover:text-[#f1d582] transition-colors">✓</span> Same Day Edit</li>
                     <li class="flex gap-3"><span class="text-[#d4af37] group-hover:text-[#f1d582] transition-colors">✓</span> Sesión pre-boda / pre-XV</li>
                     <li class="flex gap-3"><span class="text-[#d4af37] group-hover:text-[#f1d582] transition-colors">✓</span> Película 15-20 min + teasers</li>
@@ -326,7 +325,7 @@
             <p class="text-zinc-400 text-[15px] leading-relaxed">Tecnología 4K, drones DJI y audio profesional — pero sobre todo: atención personalizada desde la primera llamada hasta que recibes tu película.</p>
             <div class="mt-10 grid grid-cols-3 gap-6">
                 <div class="border-t border-[#d4af37]/30 pt-4"><p class="serif text-3xl text-gold font-semibold">+500</p><p class="text-[11px] text-zinc-500 uppercase tracking-wider mt-1">Eventos</p></div>
-                <div class="border-t border-[#d4af37]/30 pt-4"><p class="serif text-3xl text-gold font-semibold">8 años</p><p class="text-[11px] text-zinc-500 uppercase tracking-wider mt-1">Experiencia</p></div>
+                <div class="border-t border-[#d4af37]/30 pt-4"><p class="serif text-3xl text-gold font-semibold">20 años</p><p class="text-[11px] text-zinc-500 uppercase tracking-wider mt-1">Experiencia</p></div>
                 <div class="border-t border-[#d4af37]/30 pt-4"><p class="serif text-3xl text-gold font-semibold">4K</p><p class="text-[11px] text-zinc-500 uppercase tracking-wider mt-1">Resolución</p></div>
             </div>
         </div>
