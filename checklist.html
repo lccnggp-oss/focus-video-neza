@@ -8,22 +8,22 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: Arial, sans-serif; padding: 10px; background: #f0f0f0; }
         .card { background: white; padding: 15px; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        h3 { color: #333; margin-bottom: 15px; font-size: 18px; }
-        label { display: block; font-weight: bold; margin: 10px 0 5px; font-size: 14px; }
-        input[type="text"], select { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; margin-bottom: 10px; }
+        h3 { color: #333; margin-bottom: 15px; font-size: 22px; }
+        label { display: block; font-weight: bold; margin: 12px 0 6px; font-size: 18px; }
+        input[type="text"], select { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 19px; margin-bottom: 10px; }
         .kits-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .kit-btn { background: #e0e0e0; border: none; padding: 15px 5px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .kit-btn { background: #e0e0e0; border: none; padding: 17px 5px; border-radius: 8px; font-size: 17px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
         .kit-btn.active { background: #2196F3; color: white; }
-        .checklist-item { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; flex-wrap: wrap; }
-        .checklist-item input[type="checkbox"] { width: 22px; height: 22px; margin-right: 10px; }
-        .checklist-item .item-text { flex: 1; font-size: 16px; margin-right: 10px; word-break: break-word; }
+        .checklist-item { display: flex; align-items: center; padding: 14px 0; border-bottom: 1px solid #eee; flex-wrap: wrap; }
+        .checklist-item input[type="checkbox"] { width: 30px; height: 30px; flex: none; margin-right: 10px; }
+        .checklist-item .item-text { flex: 1; font-size: 20px; line-height: 1.35; margin-right: 10px; word-break: break-word; }
         .checklist-item button { background: none; border: none; font-size: 18px; cursor: pointer; padding: 5px; margin-left: 5px; border-radius: 5px; }
         .checklist-item .edit-btn:hover { background: #e3f2fd; }
         .checklist-item .delete-btn:hover { background: #ffebee; }
         .add-item-form { display: flex; margin-top: 15px; gap: 10px; }
         .add-item-form input { flex: 1; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; }
         .add-item-form button { background: #2196F3; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-        .send-btn { width: 100%; padding: 16px; background: #25D366; color: white; border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .send-btn { width: 100%; padding: 18px; background: #25D366; color: white; border: none; border-radius: 10px; font-size: 21px; font-weight: bold; cursor: pointer; margin-top: 15px; }
         .reset-btn { width: 100%; padding: 12px; background: #ff9800; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
         .message { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 10px 20px; border-radius: 20px; z-index: 1000; display: none; }
         .message.show { display: block; }
@@ -152,26 +152,34 @@
             ],
             'Foto Z5': [
                 '📸 Nikon Z5',
-                '🔋 3 pilas Nikon Z5',
+                '🔋 Pila Nikon Z5 1',
+                '🔋 Pila Nikon Z5 2',
+                '🔋 Pila Nikon Z5 3',
                 '💡 Flash',
-                '🔌 Cargador pilas/cámara',
-                '🔋 2 pilas flash',
-                '💾 2 memorias SD 32GB',
+                '🔌 Cargador de pilas Z5',
+                '🔌 Cargador de cámara Z5',
+                '🔋 Pila flash Z5 1',
+                '🔋 Pila flash Z5 2',
+                '💾 Memoria SD 32GB 1',
+                '💾 Memoria SD 32GB 2',
                 '🔌 Cargador pila/flash'
             ],
             'Foto Canon': [
                 '📸 Cámara Canon EOS Rebel T3',
-                '🔋 Batería y cargador Canon',
+                '🔋 Batería Canon',
+                '🔌 Cargador Canon',
                 '💡 Flash Godox TT600',
-                '🔋 Pilas AA recargables Duracell',
-                '🔋 Pilas AA recargables Mitzu',
+                '🔋 Juego pilas AA Duracell recargables (4)',
+                '🔋 Juego pilas AA Mitzu recargables (4)',
                 '🔋 Pilas AA Duracell no recargables',
                 '🎒 Mochilita de cámara',
                 '🧳 Maletita de accesorios ZTE negra'
             ],
             'Dron': [
-                '🚁 DJI Mini 3 / CINTA DE SEGURIDAD',
-                '🎮 Control / Funda dron',
+                '🚁 DJI Mini 3',
+                '🎗️ Cinta de seguridad dron',
+                '🎮 Control dron',
+                '🧳 Funda del control dron',
                 '🔋 Pila Dron 1',
                 '🔋 Pila Dron 2',
                 '🔋 Pila Dron 3',
@@ -179,7 +187,12 @@
                 '📱 Celular Dron',
                 '💾 Memoria (dron) 128 GB Adata micro SD',
                 '💾 Memoria 32 GB Kingston micro SD',
-                '🧰 Caja herramientas: Hélices/Tornillos/Desarmadores/Antena/Base Dron/Pista de aterrizaje',
+                '🧰 Caja de herramientas dron',
+                '🌀 Hélices de repuesto',
+                '🔩 Tornillos dron',
+                '🪛 Desarmadores dron',
+                '📡 Antena dron',
+                '🛬 Base / pista de aterrizaje dron',
                 '🧳 Maleta Dron',
                 '🔌 Cable USB-C',
                 '🔌 Cable USB-micro'
@@ -205,7 +218,7 @@
 
         function cargarInventario() {
             try {
-                var guardado = localStorage.getItem('focusChecklistInventarioV2');
+                var guardado = localStorage.getItem('focusChecklistInventarioV3');
                 if (guardado) {
                     inventario = JSON.parse(guardado);
                     if (!inventario || typeof inventario !== 'object') throw new Error('Corrupto');
@@ -220,7 +233,7 @@
 
         function guardarInventario() {
             try {
-                localStorage.setItem('focusChecklistInventarioV2', JSON.stringify(inventario));
+                localStorage.setItem('focusChecklistInventarioV3', JSON.stringify(inventario));
             } catch (e) {
                 mostrarMensaje('⚠️ No se pudo guardar (memoria llena)');
             }
