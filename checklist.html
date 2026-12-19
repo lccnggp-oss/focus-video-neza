@@ -1,18 +1,332 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Focus Checklist — Inventario del día</title>
-<style>body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#fff}main{max-width:720px;margin:auto;padding:16px}h1{font-size:1.4rem}.card{background:#1d1d1d;border-radius:14px;padding:14px;margin:12px 0}label{display:block;margin:10px 0}input,select,textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #444;background:#fff;color:#111;font-size:1rem}.kits{display:flex;flex-wrap:wrap;gap:8px}button{padding:12px 16px;border:0;border-radius:999px;background:#333;color:#fff;font-weight:700}button.on{background:#e11d2e}.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #333}.item input{width:26px;height:26px}.send{width:100%;background:#25d366;color:#062b16;font-size:1.05rem;padding:16px}.ok{color:#7CFC98}.bad{color:#ff8a8a}</style></head><body><main>
-<h1>Focus Checklist</h1><p>Inventario del día. Marca lo que llevas y envía el reporte por WhatsApp.</p>
-<div class="card"><label>Tu nombre<input id="nombre" placeholder="Ej. Brandon"></label><label>Evento<input id="evento" placeholder="Ej. XV Citlalli"></label><label>Fecha<input id="fecha" type="date"></label></div>
-<div class="card"><strong>Kit</strong><div class="kits" id="kits"></div><div id="lista"></div><p id="resumen"></p></div>
-<div class="card"><label>Notas / faltantes<textarea id="notas" rows="3" placeholder="Algo dañado, olvidado o cambiado"></textarea></label></div>
-<button class="send" onclick="enviar()">Enviar checklist por WhatsApp</button>
-</main><script>
-const INVENTARIO={"Video 1": ["Cámara Video 1", "Batería 1A", "Batería 1B", "Batería lámpara 1A NP-F550 (nueva)", "Batería lámpara 1B NP-F550", "Batería lámpara 1C NP-F550", "Powerbank 1", "Memoria Video 1", "Lámpara 6 leds", "Lámpara 2 leds", "Memoria de repuesto 1", "Mochilita 1", "Mochila 1", "Soporte de hombro 1", "Cable USB-micro 1"], "Video 2": ["Cámara Video 2", "Batería 2A", "Batería 2B", "Batería lámpara 2A", "Batería lámpara 2B", "Batería lámpara 2C", "Batería lámpara 2D", "Batería lámpara 2E (nueva)", "Powerbank 2", "Memoria 2 128GB", "Memoria repuesto 2", "Lámpara rectangular", "Soporte de hombro 2", "Mochila 2", "Mochilita 2", "Cable USB-micro 2"], "Video 3": ["Cámara Video 3", "Batería 3A", "Batería 3B", "Batería lámpara 3A", "Batería lámpara 3B", "Batería lámpara 3C (nueva)", "Batería lámpara mediana", "Batería lámpara grande 1", "Batería lámpara grande 2", "Powerbank 3", "Memoria 3 128GB", "Memoria repuesto 3", "Lámpara 4 leds", "Lámpara 8 leds", "Soporte de hombro 3", "Mochila 3", "Mochilita 3", "Cable USB-micro 3"], "Video 4": ["Cámara Video 4", "Batería 4A", "Memoria Video 4 128GB", "Tripié", "Mochila 4"], "Foto": ["Nikon D3300", "Power bank foto", "Tapa de lente", "Parasol", "Flash", "Pila de flash", "Cargador de flash", "Pila cámara 1", "Pila cámara 2", "Cargador cámara", "Memoria foto 64GB", "Cable USB-C 1", "Cable USB-C 2", "Reflectores de flash", "Difusor de flash"], "Foto Z5": ["Nikon Z5", "3 pilas Nikon Z5", "Flash", "Cargador pilas/cámara", "2 pilas de flash", "2 memorias SD 32GB", "Cargador pila/flash"], "Foto Canon": ["Canon EOS Rebel T3", "Batería y cargador Canon", "Flash Godox TT600", "Pilas AA recargables Duracell", "Pilas AA recargables Mitzu", "Pilas AA Duracell no recargables", "Mochilita de cámara", "Maletita de accesorios"], "Dron": ["DJI Mini 3", "Control y funda", "Pila dron 1", "Pila dron 2", "Pila dron 3", "Power bank dron", "Celular dron", "Memoria dron 128GB", "Memoria 32GB", "Caja de herramientas", "Maleta dron", "Cable USB-C", "Cable USB-micro"], "360": ["Insta360 X5", "Pila 360", "Tarjeta SD 128GB", "Memoria 32GB", "Monopié 360", "Power bank 360", "Cable USB-C"]};
-let kit='Video 1';
-const kitsEl=document.getElementById('kits'),lista=document.getElementById('lista');
-Object.keys(INVENTARIO).forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{kit=k;render()};b.dataset.k=k;kitsEl.appendChild(b)});
-document.getElementById('fecha').value=new Date().toISOString().slice(0,10);
-function render(){[...kitsEl.children].forEach(b=>b.classList.toggle('on',b.dataset.k===kit));lista.innerHTML='';INVENTARIO[kit].forEach((it,i)=>{let d=document.createElement('label');d.className='item';d.innerHTML='<input type="checkbox" checked data-i="'+i+'"><span>'+it+'</span>';d.querySelector('input').onchange=resumen;lista.appendChild(d)});resumen()}
-function resumen(){let c=[...lista.querySelectorAll('input')];let ok=c.filter(x=>x.checked).length;let r=document.getElementById('resumen');r.textContent=ok+' / '+c.length+' artículos';r.className=ok===c.length?'ok':'bad'}
-function enviar(){let nombre=document.getElementById('nombre').value.trim(),evento=document.getElementById('evento').value.trim(),fecha=document.getElementById('fecha').value,notas=document.getElementById('notas').value.trim();let c=[...lista.querySelectorAll('input')];let ok=c.filter(x=>x.checked).length;let faltan=INVENTARIO[kit].filter((_,i)=>!c[i].checked);let t='CHECKLIST FOCUS\nFecha: '+fecha+'\nOperador: '+(nombre||'—')+'\nEvento: '+(evento||'—')+'\nKit: '+kit+'\nEquipo: '+ok+' / '+c.length+(faltan.length?'\nFalta: '+faltan.join(', '):'\nCompleto ✅')+(notas?'\nNotas: '+notas:'');location.href='https://wa.me/?text='+encodeURIComponent(t)}
-render();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Checklist Pro - Editable</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; padding: 10px; background: #f0f0f0; }
+        .card { background: white; padding: 15px; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h3 { color: #333; margin-bottom: 15px; font-size: 18px; }
+        label { display: block; font-weight: bold; margin: 10px 0 5px; font-size: 14px; }
+        input[type="text"], select { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; margin-bottom: 10px; }
+        .kits-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .kit-btn { background: #e0e0e0; border: none; padding: 15px 5px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .kit-btn.active { background: #2196F3; color: white; }
+        .checklist-item { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; flex-wrap: wrap; }
+        .checklist-item input[type="checkbox"] { width: 22px; height: 22px; margin-right: 10px; }
+        .checklist-item .item-text { flex: 1; font-size: 16px; margin-right: 10px; word-break: break-word; }
+        .checklist-item button { background: none; border: none; font-size: 18px; cursor: pointer; padding: 5px; margin-left: 5px; border-radius: 5px; }
+        .checklist-item .edit-btn:hover { background: #e3f2fd; }
+        .checklist-item .delete-btn:hover { background: #ffebee; }
+        .add-item-form { display: flex; margin-top: 15px; gap: 10px; }
+        .add-item-form input { flex: 1; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; }
+        .add-item-form button { background: #2196F3; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .send-btn { width: 100%; padding: 16px; background: #25D366; color: white; border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .reset-btn { width: 100%; padding: 12px; background: #ff9800; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .message { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 10px 20px; border-radius: 20px; z-index: 1000; display: none; }
+        .message.show { display: block; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h3>📋 Datos del Servicio</h3>
+        <label>Evento:</label>
+        <input type="text" id="evento" placeholder="Ej: Boda de Maria">
+        <label>Cliente:</label>
+        <input type="text" id="cliente" placeholder="Estudio o Persona">
+        <label>Operador:</label>
+        <select id="operador">
+            <option value="">-- Seleccionar --</option>
+            <option>Jefe</option><option>Luci</option><option>Adrian</option><option>Brandon</option><option>Fer</option><option>Airy</option><option>Lalo</option>
+        </select>
+    </div>
+    <div class="card">
+        <h3>🎥 Seleccionar Equipo</h3>
+        <div class="kits-container">
+            <button class="kit-btn active" onclick="seleccionarKit('Video 1', this)">📹 Video 1</button>
+            <button class="kit-btn" onclick="seleccionarKit('Video 2', this)">📹 Video 2</button>
+            <button class="kit-btn" onclick="seleccionarKit('Video 3', this)">📹 Video 3</button>
+            <button class="kit-btn" onclick="seleccionarKit('Video 4', this)">📹 Video 4</button>
+            <button class="kit-btn" onclick="seleccionarKit('Foto', this)">📸 Foto</button>
+            <button class="kit-btn" onclick="seleccionarKit('Foto Z5', this)">📸 Foto Z5</button>
+            <button class="kit-btn" onclick="seleccionarKit('Foto Canon', this)">📸 Foto Canon</button>
+            <button class="kit-btn" onclick="seleccionarKit('Dron', this)">🚁 Dron</button>
+            <button class="kit-btn" onclick="seleccionarKit('360', this)">🔄 360</button>
+        </div>
+    </div>
+    <div class="card">
+        <h3>✅ Checklist de Equipo</h3>
+        <div id="checklist"></div>
+        <div class="add-item-form">
+            <input type="text" id="nuevoItem" placeholder="Agregar nuevo ítem...">
+            <button onclick="agregarItem()">➕ Agregar</button>
+        </div>
+    </div>
+    <button class="send-btn" onclick="enviarWhatsApp()">📱 Enviar por WhatsApp</button>
+    <button class="reset-btn" onclick="restablecerInventario()">🔄 Restablecer inventario por defecto</button>
+    <div id="message" class="message"></div>
+
+    <script>
+        // INVENTARIO REAL ACTUALIZADO
+        var inventarioInicial = {
+            'Video 1': [
+                '📹 Camara Video1 Sony FDR-AX43',
+                '🔋 Batería 1A cámara video NP-F70A',
+                '🔋 Batería 1B cámara video NP-F70A ',
+                '🔋 Batería Lámpara 1A NP-F550',
+                '🔋 Batería Lámpara 1B NP-F550',
+                '🔋 Batería Lámpara 1C NP-F550',
+                '🔋 Powerbank1 azul YD-301',
+                '💾 Memoria Video1 128GB',
+                '💾 Memoria de repuesto1 32GB',
+                '💡 Lámpara 2 leds PT-176S',
+                '💡 Lámpara 6 Leds',
+                '💪 Soporte de hombro 1 TR.EN',
+                '🎒 Mochila1 azul',
+                '🎒 Mochilita1 gris',                
+                '🔌 Cable USB-micro 1'               
+            ],
+            'Video 2': [
+                '📹 Camara Video2 Sony FDR-AX43',
+                '🔋 Batería 2A cámara video NP-F70A',
+                '🔋 Batería 2B cámara video NP-F70A',
+                '🔋 Batería Lámpara 2A NP-F550',
+                '🔋 Batería Lámpara 2B NP-F550',
+                '🔋 Batería Lámpara 2C NP-F550',
+                '🔋 Batería Lámpara 2D NP-F550',
+                '🔋 Batería Lámpara 2E NP-F550',
+                '🔋 Powerbank2 azul YD-301',
+                '💾 Memoria 2 128GB Kingston',
+                '💾 Memoria repuesto2',
+                '💡 Lámpara rectangular',
+                '💪 Soporte de hombro 2',
+                '🎒 Mochila2 negra',
+                '🎒 Mochilita2 gris',
+                '🔌 Cable USB-micro 2'
+            ],
+            'Video 3': [
+                '📹 Cámara Video3 Sony FDR-AX43',
+                '🔋 Batería 3A cámara video NP-F70A',
+                '🔋 Batería 3B cámara video NP-F70A',
+                '🔋 Batería Lámpara 3A NP-F550',
+                '🔋 Batería Lámpara 3B NP-F550',
+                '🔋 Batería Lámpara 3C NP-F550',
+                '🔋 Batería Lámpara mediana NP-F750',
+                '🔋 Batería Lámpara grande 1 NP-F750',
+                '🔋 Batería Lámpara grande 2 NP-F750',
+                '🔋 Powerbank3 azul YD-301',
+                '💾 Memoria 3 128GB Kingston',
+                '💾 Memoria repuesto3',
+                '💡 Lámpara 4 Leds',
+                '💡 Lámpara 8 Leds',
+                '💪 Soporte de hombro 3',
+                '🎒 Mochila3 gris',
+                '🎒 Mochilita 3 gris',
+                '🔌 Cable USB-micro 3'
+            ],
+            'Video 4': [
+                '📹 Cámara Video4 Sony FDR-AX43A',
+                '🔋 Batería 4A NP-F70A',
+                '💾 Memoria Video2 antigua 128GB',
+                '🦵 Tripie',
+                '🎒 Mochila4 gris'
+            ],
+            'Foto': [
+                '📸 NIKON D3300',
+                '🔋 Power Bank foto (PB-FOTO)',
+                '🔒 Tapa lente',
+                '☂️ Parasol',
+                '💡 Flash',
+                '🔋 Pila flash',
+                '🔌 Cargador flash',
+                '🔋 Pila cámara fotos 1',
+                '🔋 Pila cámara fotos 2',
+                '🔌 Cargador cámara fotos',
+                '💾 Memoria (foto) 64GB verde',
+                '🔌 Cable USB-C 1',
+                '🔌 Cable USB-C 2',
+                '📡 Reflectores flash',
+                '🌫️ Difusor flash'
+            ],
+            'Foto Z5': [
+                '📸 Nikon Z5',
+                '🔋 3 pilas Nikon Z5',
+                '💡 Flash',
+                '🔌 Cargador pilas/cámara',
+                '🔋 2 pilas flash',
+                '💾 2 memorias SD 32GB',
+                '🔌 Cargador pila/flash'
+            ],
+            'Foto Canon': [
+                '📸 Cámara Canon EOS Rebel T3',
+                '🔋 Batería y cargador Canon',
+                '💡 Flash Godox TT600',
+                '🔋 Pilas AA recargables Duracell',
+                '🔋 Pilas AA recargables Mitzu',
+                '🔋 Pilas AA Duracell no recargables',
+                '🎒 Mochilita de cámara',
+                '🧳 Maletita de accesorios ZTE negra'
+            ],
+            'Dron': [
+                '🚁 DJI Mini 3 / CINTA DE SEGURIDAD',
+                '🎮 Control / Funda dron',
+                '🔋 Pila Dron 1',
+                '🔋 Pila Dron 2',
+                '🔋 Pila Dron 3',
+                '🔋 Power Bank dron',
+                '📱 Celular Dron',
+                '💾 Memoria (dron) 128 GB Adata micro SD',
+                '💾 Memoria 32 GB Kingston micro SD',
+                '🧰 Caja herramientas: Hélices/Tornillos/Desarmadores/Antena/Base Dron/Pista de aterrizaje',
+                '🧳 Maleta Dron',
+                '🔌 Cable USB-C',
+                '🔌 Cable USB-micro'
+            ],
+            '360': [
+                '🌀 Insta360 X5 (INSTA360)',
+                '🔋 Pila 360 X5 (BAT-360-1)',
+                '💾 Tarjetas SD 128GB',
+                '💾 Memoria 32 GB Kingston micro SD (MEM-D2)',
+                '🦯 Monopie360 (MONOPIE1)',
+                '🔋 Power Bank 360 (PB-360)',
+                '🔌 Cable USB-C (CAB-USBC)'
+            ]
+        };
+
+        var kitSeleccionado = 'Video 1';
+        var inventario = {};
+
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarInventario();
+            mostrarChecklist();
+        });
+
+        function cargarInventario() {
+            try {
+                var guardado = localStorage.getItem('focusChecklistInventarioV2');
+                if (guardado) {
+                    inventario = JSON.parse(guardado);
+                    if (!inventario || typeof inventario !== 'object') throw new Error('Corrupto');
+                } else {
+                    inventario = JSON.parse(JSON.stringify(inventarioInicial));
+                }
+            } catch (e) {
+                inventario = JSON.parse(JSON.stringify(inventarioInicial));
+                guardarInventario();
+            }
+        }
+
+        function guardarInventario() {
+            try {
+                localStorage.setItem('focusChecklistInventarioV2', JSON.stringify(inventario));
+            } catch (e) {
+                mostrarMensaje('⚠️ No se pudo guardar (memoria llena)');
+            }
+        }
+
+        function restablecerInventario() {
+            if (confirm('¿Restablecer todo el inventario a los valores por defecto? Se perderán tus personalizaciones.')) {
+                inventario = JSON.parse(JSON.stringify(inventarioInicial));
+                guardarInventario();
+                mostrarChecklist();
+                mostrarMensaje('✅ Inventario restablecido');
+            }
+        }
+
+        function mostrarMensaje(texto) {
+            var msg = document.getElementById('message');
+            if (!msg) return;
+            msg.textContent = texto;
+            msg.className = 'message show';
+            setTimeout(function() { msg.className = 'message'; }, 2000);
+        }
+
+        window.seleccionarKit = function(kit, boton) {
+            kitSeleccionado = kit;
+            document.querySelectorAll('.kit-btn').forEach(function(btn) { btn.className = 'kit-btn'; });
+            if (boton) boton.className = 'kit-btn active';
+            mostrarChecklist();
+        };
+
+        function mostrarChecklist() {
+            var checklistDiv = document.getElementById('checklist');
+            if (!checklistDiv) return;
+            if (!inventario[kitSeleccionado]) inventario[kitSeleccionado] = [];
+            var items = inventario[kitSeleccionado];
+            var html = '';
+            for (var i = 0; i < items.length; i++) {
+                html += '<div class="checklist-item" id="item-row-' + i + '">';
+                html += '<input type="checkbox" id="item' + i + '">';
+                html += '<span class="item-text">' + items[i] + '</span>';
+                html += '<button class="edit-btn" onclick="editarItem(' + i + ')">✏️</button>';
+                html += '<button class="delete-btn" onclick="eliminarItem(' + i + ')">🗑️</button>';
+                html += '</div>';
+            }
+            checklistDiv.innerHTML = html;
+        }
+
+        window.agregarItem = function() {
+            var input = document.getElementById('nuevoItem');
+            if (!input) return;
+            var nuevoItem = input.value.trim();
+            if (nuevoItem === '') { mostrarMensaje('⚠️ Escribe un nombre para el ítem'); return; }
+            if (!inventario[kitSeleccionado]) inventario[kitSeleccionado] = [];
+            inventario[kitSeleccionado].push(nuevoItem);
+            guardarInventario();
+            input.value = '';
+            mostrarChecklist();
+            mostrarMensaje('✅ Ítem agregado');
+        };
+
+        window.editarItem = function(index) {
+            var itemActual = inventario[kitSeleccionado][index];
+            var nuevoTexto = prompt('Editar ítem:', itemActual);
+            if (nuevoTexto !== null && nuevoTexto.trim() !== '') {
+                inventario[kitSeleccionado][index] = nuevoTexto.trim();
+                guardarInventario();
+                mostrarChecklist();
+                mostrarMensaje('✏️ Ítem actualizado');
+            }
+        };
+
+        window.eliminarItem = function(index) {
+            if (confirm('¿Eliminar "' + inventario[kitSeleccionado][index] + '"?')) {
+                inventario[kitSeleccionado].splice(index, 1);
+                guardarInventario();
+                mostrarChecklist();
+                mostrarMensaje('🗑️ Ítem eliminado');
+            }
+        };
+
+        window.enviarWhatsApp = function() {
+            var evento = document.getElementById('evento').value.trim();
+            var cliente = document.getElementById('cliente').value.trim();
+            var operador = document.getElementById('operador').value;
+            if (!evento || !cliente || !operador) { mostrarMensaje('❌ Completa todos los campos'); return; }
+            var items = inventario[kitSeleccionado] || [];
+            var completados = [], faltantes = [];
+            for (var i = 0; i < items.length; i++) {
+                var checkbox = document.getElementById('item' + i);
+                if (checkbox && checkbox.checked) completados.push(items[i]);
+                else faltantes.push(items[i]);
+            }
+            var mensaje = '*FOCUS CHECKLIST PRO* 📋\n\n';
+            mensaje += '📅 *Evento:* ' + evento + '\n';
+            mensaje += '👤 *Cliente:* ' + cliente + '\n';
+            mensaje += '👨‍💼 *Operador:* ' + operador + '\n';
+            mensaje += '🎥 *Kit:* ' + kitSeleccionado + '\n\n';
+            mensaje += '✅ *COMPLETADO (' + completados.length + '/' + items.length + ')*\n';
+            if (completados.length > 0) for (var c = 0; c < completados.length; c++) mensaje += '  ✅ ' + completados[c] + '\n';
+            else mensaje += '  ❌ Ningún item completado\n';
+            mensaje += '\n⚠️ *FALTANTE (' + faltantes.length + ')*\n';
+            if (faltantes.length > 0) for (var f = 0; f < faltantes.length; f++) mensaje += '  ❌ ' + faltantes[f] + '\n';
+            else mensaje += '  ✅ ¡Todo completo! 🎉\n';
+            var url = 'https://wa.me/?text=' + encodeURIComponent(mensaje);
+            window.open(url, '_blank');
+            mostrarMensaje('📱 Abriendo WhatsApp...');
+        };
+    </script>
+</body>
+</html>
