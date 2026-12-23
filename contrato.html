@@ -137,6 +137,39 @@
     </style>
 </head>
 <body>
+<div id="authGate" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#04102a,#0b2148 55%,#1b3a6b);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,sans-serif">
+ <div style="background:#fff;border-radius:20px;padding:32px 28px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)">
+  <div style="font-size:2rem">🔒</div>
+  <h2 style="color:#0b2148;margin:10px 0 6px">Contratos Focus</h2>
+  <p style="color:#5b6b82;font-size:.9rem;margin-bottom:18px">Ingresa tu contraseña para entrar</p>
+  <input id="authPass" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Contraseña" style="width:100%;padding:14px;border:2px solid #d8dee9;border-radius:12px;font-size:1.1rem;text-align:center;box-sizing:border-box">
+  <p id="authError" style="color:#d7263d;font-size:.85rem;min-height:1.2em;margin:8px 0"></p>
+  <button id="authBtn" style="width:100%;padding:14px;border:none;border-radius:12px;background:#d4af37;color:#14213d;font-weight:800;font-size:1rem;cursor:pointer">Entrar</button>
+ </div>
+</div>
+<script>
+(function(){
+ const KEY='focus_contrato_clave_hash_v1', DEF='47de78ed3cee48d10a10e38dc7f8c57419295dc533486bc055ef0ad875f1db9e';
+ async function hash(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('focus-contrato:'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+ const gate=document.getElementById('authGate');
+ if(sessionStorage.getItem('focus_contrato_ok')==='1') gate.remove();
+ async function entrar(){
+   const v=document.getElementById('authPass').value;
+   if(await hash(v)===(localStorage.getItem(KEY)||DEF)){sessionStorage.setItem('focus_contrato_ok','1');gate.remove();}
+   else document.getElementById('authError').textContent='Contraseña incorrecta';
+ }
+ document.getElementById('authBtn').addEventListener('click',entrar);
+ document.getElementById('authPass').addEventListener('keydown',e=>{if(e.key==='Enter')entrar();});
+ window.cambiarClaveContrato=async function(){
+   const actual=prompt('Contraseña actual:'); if(actual===null)return;
+   if(await hash(actual)!==(localStorage.getItem(KEY)||DEF)){alert('Contraseña actual incorrecta');return;}
+   const nueva=prompt('Nueva contraseña:'); if(!nueva)return;
+   const conf=prompt('Repite la nueva contraseña:'); if(nueva!==conf){alert('No coinciden');return;}
+   localStorage.setItem(KEY,await hash(nueva)); alert('Contraseña actualizada en este equipo');
+ };
+})();
+</script>
+
 <div class="container">
     <div class="toast" id="toast"></div>
     <header class="header">
@@ -881,5 +914,6 @@
         actualizarIndicadorPaquete(); // Asegura que el indicador esté actualizado al cargar
     });
 </script>
+<div style="text-align:center;margin:18px"><button onclick="cambiarClaveContrato()" style="background:transparent;border:1px solid #d4af37;color:#eec987;padding:10px 18px;border-radius:30px;cursor:pointer;font-weight:700">🔑 Cambiar contraseña</button></div>
 </body>
 </html>
