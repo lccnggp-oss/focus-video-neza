@@ -838,33 +838,31 @@
         }
 
         // Portada
-        doc.setFillColor(7,20,46); doc.rect(0,0,210,55,'F');
-        doc.setFillColor(212,175,55); doc.rect(0,55,210,1.2,'F');
-        doc.setDrawColor(212,175,55); doc.setLineWidth(1.5); doc.rect(8,8,194,39);
+        doc.setFillColor(7,20,46); doc.rect(0,0,210,32,'F');
         if (logoDataURL) {
-            try { const lh = 24, lw = lh * LOGO_RATIO; doc.addImage(logoDataURL, 'PNG', (210 - lw) / 2, 10, lw, lh); } catch(e) {}
+            try { const lh = 20, lw = lh * LOGO_RATIO; doc.addImage(logoDataURL, 'PNG', 12, 6, lw, lh); } catch(e) {}
         } else {
-            doc.setFontSize(28); doc.setTextColor(255,255,255);
-            doc.text('FOCUS STUDIO', 105, 25, {align:'center'});
+            doc.setFontSize(24); doc.setTextColor(255,255,255);
+            doc.text('FOCUS STUDIO', 12, 20);
         }
-        doc.setFontSize(11); doc.setTextColor(212,175,55);
-        doc.text('CONTRATO DE PRESTACIÓN DE SERVICIOS AUDIOVISUALES', 105, 42, {align:'center'});
-        y = 60; doc.setTextColor(26,26,26); doc.setFontSize(8);
+        doc.setFontSize(14); doc.setTextColor(11,33,72); doc.setFont(undefined,'bold');
+        doc.text('CONTRATO DE PRESTACIÓN DE SERVICIOS', 105, 42, {align:'center'});
+        doc.setFontSize(9); doc.setFont(undefined,'normal'); doc.setTextColor(26,26,26);
+        doc.text('Focus Studio — Fotografía y Video Social', 105, 48, {align:'center'});
+        y = 54; doc.setTextColor(26,26,26); doc.setFontSize(8);
         doc.text(`Contrato No. ${numContrato}`, 15, y); doc.text(`Fecha: ${fContrato}`, 150, y); y += 10;
 
         // Prestador y Cliente
-        doc.setFillColor(246,248,252); doc.setDrawColor(212,175,55); doc.roundedRect(12, y, 186, 28, 3, 3, 'FD');
-        doc.setFontSize(10); doc.setTextColor(7,20,46); doc.text('EL PRESTADOR', 18, y+8);
-        doc.setFontSize(8); doc.setTextColor(26,26,26);
-        doc.text('Focus Studio - Profesionales en Fotografía y Video', 18, y+16);
-        doc.text(`Representante: ${repNombre} | Cargo: ${repCargo}`, 18, y+22);
-        y += 33;
-        doc.setFillColor(246,248,252); doc.setDrawColor(212,175,55); doc.roundedRect(12, y, 186, 28, 3, 3, 'FD');
-        doc.setFontSize(10); doc.setTextColor(7,20,46); doc.text('EL CLIENTE', 18, y+8);
-        doc.setFontSize(8); doc.setTextColor(26,26,26);
-        doc.text(`Nombre: ${cNombre} | ID: ${cId}`, 18, y+16);
-        doc.text(`Email: ${cEmail} | Tel: ${cTel}`, 18, y+22);
-        y += 33;
+        function seccion(titulo){ doc.setFillColor(11,33,72); doc.rect(12,y,186,7,'F'); doc.setFontSize(9); doc.setFont(undefined,'bold'); doc.setTextColor(255,255,255); doc.text(titulo,15,y+5); doc.setFont(undefined,'normal'); y+=11; }
+        function renglon(texto){ doc.setFontSize(8.5); doc.setTextColor(26,26,26); const ls=doc.splitTextToSize(texto,180); doc.text(ls,15,y); y+=ls.length*4.5; doc.setDrawColor(212,175,55); doc.setLineWidth(0.3); doc.line(15,y-2.5,195,y-2.5); y+=2; }
+        seccion('EL PRESTADOR');
+        renglon('Focus Studio - Profesionales en Fotografía y Video');
+        renglon(`Representante: ${repNombre}   |   Cargo: ${repCargo}`);
+        y += 2;
+        seccion('EL CLIENTE');
+        renglon(`Nombre: ${cNombre}   |   ID: ${cId}`);
+        renglon(`Email: ${cEmail}   |   Tel: ${cTel}`);
+        y += 2;
 
         // Servicios contratados
         let textoContratados = '';
@@ -879,12 +877,10 @@
         if (transmisionActiva()) textoContratados += (textoContratados ? '\n\n' : '') + 'Servicio extra:\n• Transmisión en directo a pantalla (SYNCO) - $' + precioTransmision().toFixed(2) + ' MXN';
         if (servExtra) textoContratados += (textoContratados ? '\n\n' : '') + 'Notas adicionales:\n' + servExtra;
         if (textoContratados) {
-            doc.setFillColor(246,248,252); doc.setDrawColor(212,175,55);
-            const lines = doc.splitTextToSize(textoContratados, 170);
-            doc.roundedRect(12, y, 186, 15 + (lines.length * 4), 3, 3, 'FD');
-            doc.setFontSize(10); doc.setTextColor(7,20,46); doc.text('SERVICIOS CONTRATADOS', 18, y+8);
-            doc.setFontSize(8); doc.setTextColor(26,26,26); doc.text(lines, 18, y+16);
-            y += 20 + (lines.length * 4);
+            seccion('SERVICIOS CONTRATADOS');
+            const lines = doc.splitTextToSize(textoContratados, 180);
+            doc.setFontSize(8.5); doc.setTextColor(26,26,26); doc.text(lines, 15, y);
+            y += (lines.length * 4.5) + 4;
         }
 
         // Cláusulas
@@ -900,8 +896,8 @@
 
         clausulas.forEach(c => {
             if (y > 250) addPage();
-            doc.setFillColor(7,20,46); doc.rect(12, y, 186, 6, 'F'); doc.setFillColor(212,175,55); doc.rect(12, y+6, 186, 0.6, 'F');
-            doc.setFontSize(8); doc.setTextColor(212,175,55); doc.text(c.titulo, 16, y+4.5); y += 9;
+            doc.setFillColor(11,33,72); doc.rect(12, y, 186, 7, 'F');
+            doc.setFontSize(8.5); doc.setFont(undefined,'bold'); doc.setTextColor(255,255,255); doc.text(c.titulo, 15, y+5); doc.setFont(undefined,'normal'); y += 11;
             doc.setFontSize(7.5); doc.setTextColor(26,26,26);
             const lines = doc.splitTextToSize(c.texto, 176);
             lines.forEach(l => {
