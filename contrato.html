@@ -202,6 +202,7 @@
             <div class="guardados-acciones">
                 <button class="btn btn-accent" onclick="guardarContrato(true)">💾 Guardar contrato</button>
                 <button class="btn btn-outline" onclick="abrirContratoGuardado()">📂 Abrir contrato guardado</button>
+                <button class="btn btn-outline" onclick="eliminarContratoGuardado()">🗑️ Eliminar contrato</button>
                 <button class="btn btn-outline" onclick="descargarRespaldoContratos()">⬇️ Descargar respaldo</button>
                 <button class="btn btn-outline" onclick="document.getElementById('importar_respaldo').click()">⬆️ Importar respaldo</button>
                 <input type="file" id="importar_respaldo" accept=".json,application/json" style="display:none" onchange="importarRespaldoContratos(this)">
@@ -548,6 +549,20 @@
             input.value = '';
         };
         reader.readAsText(file);
+    }
+
+    function eliminarContratoGuardado() {
+        const id = document.getElementById('lista_contratos_guardados').value;
+        const contratos = leerContratosGuardados();
+        if (!id || !contratos[id]) { mostrarToast('⚠️ Elige primero el contrato a eliminar'); return; }
+        const etiqueta = [contratos[id].num_contrato_manual || id, contratos[id].cliente_nombre || '', contratos[id].evento_nombre || ''].filter(Boolean).join(' — ');
+        if (!confirm('¿Eliminar este contrato guardado?\n\n' + etiqueta + '\n\nEsto no se puede deshacer.')) return;
+        delete contratos[id];
+        localStorage.setItem(CONTRATOS_KEY, JSON.stringify(contratos));
+        if (contratoActualId === id) contratoActualId = null;
+        refrescarListaContratos();
+        mostrarToast('🗑️ Contrato eliminado. Quedan ' + Object.keys(contratos).length + ' contrato(s).');
+        descargarRespaldoContratos();
     }
     function abrirContratoGuardado() {
         const id = document.getElementById('lista_contratos_guardados').value;
