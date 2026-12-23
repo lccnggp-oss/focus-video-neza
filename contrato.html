@@ -200,6 +200,9 @@
             <div class="guardados-acciones">
                 <button class="btn btn-accent" onclick="guardarContrato(true)">💾 Guardar contrato</button>
                 <button class="btn btn-outline" onclick="abrirContratoGuardado()">📂 Abrir contrato guardado</button>
+                <button class="btn btn-outline" onclick="descargarRespaldoContratos()">⬇️ Descargar respaldo</button>
+                <button class="btn btn-outline" onclick="document.getElementById('importar_respaldo').click()">⬆️ Importar respaldo</button>
+                <input type="file" id="importar_respaldo" accept=".json,application/json" style="display:none" onchange="importarRespaldoContratos(this)">
             </div>
         </div>
         <!-- SECCIÓN 1: DATOS -->
@@ -511,8 +514,38 @@
         catch(e) { mostrarToast('❌ No se pudo guardar en este navegador'); return false; }
         contratoActualId = id;
         refrescarListaContratos();
-        if (avisar) mostrarToast('✅ Contrato guardado. Ábrelo cuando quieras modificarlo o registrar un adelanto.');
+        if (avisar) { mostrarToast('✅ Contrato guardado. Ábrelo cuando quieras modificarlo o registrar un adelanto.'); descargarRespaldoContratos(); }
         return true;
+    }
+
+    function descargarRespaldoContratos() {
+        const contratos = leerContratosGuardados();
+        if (!Object.keys(contratos).length) { mostrarToast('⚠️ Todavía no hay contratos guardados para respaldar'); return; }
+        const blob = new Blob([JSON.stringify({tipo:'respaldo-contratos-focus',version:1,exportado_en:new Date().toISOString(),contratos}, null, 2)], {type:'application/json'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'respaldo-contratos-focus-' + new Date().toISOString().slice(0,10) + '.json';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        mostrarToast('⬇️ Respaldo de contratos descargado. Guárdalo en tu teléfono o en Drive.');
+    }
+    function importarRespaldoContratos(input) {
+        const file = input.files && input.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                const data = JSON.parse(reader.result);
+                const contratos = data.contratos || data;
+                if (!contratos || typeof contratos !== 'object') throw new Error('formato');
+                const actuales = leerContratosGuardados();
+                Object.assign(actuales, contratos);
+                localStorage.setItem(CONTRATOS_KEY, JSON.stringify(actuales));
+                refrescarListaContratos();
+                mostrarToast('✅ Respaldo importado: ' + Object.keys(contratos).length + ' contrato(s) recuperados.');
+            } catch(e) { mostrarToast('❌ Ese archivo no es un respaldo válido de contratos'); }
+            input.value = '';
+        };
+        reader.readAsText(file);
     }
     function abrirContratoGuardado() {
         const id = document.getElementById('lista_contratos_guardados').value;
